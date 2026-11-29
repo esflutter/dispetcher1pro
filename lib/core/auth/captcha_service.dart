@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import 'package:dispatcher_1/core/config/env.dart';
+
 /// Проверка «я не робот» (Yandex SmartCaptcha) перед запросом кода входа.
 ///
 /// Зачем: 11.10.2026 СМС-бомбер слил баланс RedSMS через открытый запрос кода.
@@ -18,8 +20,8 @@ class SmartCaptcha {
   static const String siteKey = 'ysc1_cb1L8aI2XR7eO4iFAMhSYdkn8ux0SuHCZLxpBSZGe3dff6d5';
 
   /// Сайт из списка разрешённых в консоли Яндекса: окно проверки открывается
-  /// как страница с этим адресом.
-  static const String baseUrl = 'https://jokaynapesbem.beget.app/';
+  /// как страница с адресом нашего сервера (тот же, что у Supabase).
+  static String get baseUrl => '${Uri.parse(Env.supabaseUrl).origin}/';
 
   /// Сколько ждём пропуск: слабый интернет не должен подвешивать вход.
   static const Duration timeout = Duration(seconds: 25);

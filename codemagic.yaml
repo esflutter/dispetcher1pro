@@ -6,7 +6,7 @@
 #
 #  1) Группа переменных окружения с именем  dispatcher_pro
 #     (Codemagic → твоё приложение → Environment variables), все «Secure»:
-#       SUPABASE_URL              = https://jokaynapesbem.beget.app
+#       SUPABASE_URL              = https://quelagerogcip.beget.app
 #       SUPABASE_ANON_KEY         = <полный anon-ключ из run_prod.bat>
 #       DADATA_API_KEY            = <Token DaData из run_prod.bat>
 #       MAPBOX_TOKEN              = <pk.… токен Mapbox из run_prod.bat>

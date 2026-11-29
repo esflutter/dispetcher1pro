@@ -69,9 +69,9 @@
                 <data android:scheme="dispatcher1pro"/>
             </intent-filter>
             <!-- Android App Links: после публикации release-билда (см.
-                 .well-known/assetlinks.json на jokaynapesbem.beget.app)
+                 .well-known/assetlinks.json на quelagerogcip.beget.app)
                  Android Verifier проверит SHA-256 ключа подписи и при
-                 успехе запрос https://jokaynapesbem.beget.app/payment/return*
+                 успехе запрос https://quelagerogcip.beget.app/payment/return*
                  будет открывать приложение НАПРЯМУЮ, без выбора браузера.
                  Сейчас есть только промежуточная HTML-страница; этот
                  intent-filter готовит поведение «open in app» к моменту,
@@ -89,7 +89,7 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https"
-                      android:host="jokaynapesbem.beget.app"
+                      android:host="quelagerogcip.beget.app"
                       android:pathPrefix="/payment/return"/>
             </intent-filter>
         </activity>
