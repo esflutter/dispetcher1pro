@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:dispatcher_1/core/theme/app_colors.dart';
 import 'package:dispatcher_1/core/theme/app_text_styles.dart';
 import 'package:dispatcher_1/core/ai/ai_navigation.dart';
+import 'package:dispatcher_1/core/auth/guest_gate.dart';
 import 'package:dispatcher_1/core/catalog/format.dart';
 import 'package:dispatcher_1/core/settings/settings_service.dart';
 import 'package:dispatcher_1/core/utils/photo_source.dart';
@@ -336,6 +337,15 @@ class _OrderTile extends StatelessWidget {
       // снова всплывает (Navigator восстанавливает фокус поля ввода).
       onTap: id.isEmpty ? null : () {
         FocusManager.instance.primaryFocus?.unfocus();
+        if (isGuest) {
+          showGuestAuthPrompt(
+            context,
+            message:
+                'Зарегистрируйтесь, чтобы открыть заказ и откликнуться на него.',
+            intent: GuestAuthIntent.browseCatalog,
+          );
+          return;
+        }
         context.push('/catalog/order/$id');
       },
       borderRadius: BorderRadius.circular(10.r),

@@ -276,7 +276,18 @@ class _CatalogHeader extends StatelessWidget {
                 style: AppTextStyles.h1.copyWith(color: AppColors.surface),
               ),
               GestureDetector(
-                onTap: () => context.push('/catalog/orders-map'),
+                onTap: () {
+                  if (isGuest) {
+                    showGuestAuthPrompt(
+                      context,
+                      message:
+                          'Зарегистрируйтесь, чтобы смотреть заказы на карте.',
+                      intent: GuestAuthIntent.browseCatalog,
+                    );
+                    return;
+                  }
+                  context.push('/catalog/orders-map');
+                },
                 behavior: HitTestBehavior.opaque,
                 child: Icon(Icons.map_outlined,
                     color: AppColors.primary, size: 24.r),
